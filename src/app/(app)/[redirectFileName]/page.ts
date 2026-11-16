@@ -191,6 +191,11 @@ const redirects = [
     destination:
       'https://storage.googleapis.com/julianburr-me-assets/talk-slides/out-of-order-streaming--fullstackconf-2026.pdf',
   },
+  {
+    source: 'js-poland-2026-slides.pdf',
+    destination:
+      'https://storage.googleapis.com/julianburr-me-assets/talk-slides/yes-your-browser-can-do-that-probably--js-poland-2026.pdf',
+  },
 ];
 
 export default async function AssetRedirectPage({ params }: any) {
