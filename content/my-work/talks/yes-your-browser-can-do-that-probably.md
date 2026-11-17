@@ -6,6 +6,7 @@ events:
     date: 2026-11-18
     name: JS Poland
     url: https://js-poland.pl
+    slidesUrl: https://storage.googleapis.com/julianburr-me-assets/talk-slides/yes-your-browser-can-do-that-probably--js-poland-2026.pdf
     place:
       country: Poland
       city: Warsaw
