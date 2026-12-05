@@ -1,4 +1,6 @@
 import { ListItem } from '@/components/list/ListItem';
+import { getThumbnailUrl } from '@/utils/getThumbnailUrl';
+import { SMALL_THUMBNAIL_SIZE } from '@/utils/thumbnailSizes.mjs';
 
 import type { getPageFromPath } from '@/utils/getPageFromPath';
 
@@ -47,7 +49,11 @@ export function TalkListItem({ page }: TalkListItemProps) {
   return (
     <ListItem
       key={page?.pathname}
-      cover={page?.meta?.coverUrl}
+      cover={
+        page?.meta?.coverUrl
+          ? getThumbnailUrl(page.meta.coverUrl, SMALL_THUMBNAIL_SIZE)
+          : undefined
+      }
       date={lastEvent?.date}
       meta={meta}
       title={page?.meta?.title}

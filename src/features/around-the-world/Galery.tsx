@@ -7,12 +7,11 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 import { Tooltip } from '@/components/tooltip';
-
-import { getThumbnailUrl } from './getThumbnailUrl';
+import { getThumbnailUrl } from '@/utils/getThumbnailUrl';
 import {
   LARGE_THUMBNAIL_SIZE,
   SMALL_THUMBNAIL_SIZE,
-} from './thumbnailSizes.mjs';
+} from '@/utils/thumbnailSizes.mjs';
 
 type Props = {
   city: string;

@@ -1,5 +1,7 @@
 import { ListItem } from '@/components/list/ListItem';
+import { getThumbnailUrl } from '@/utils/getThumbnailUrl';
 import { getTimeToRead } from '@/utils/getTimeToRead';
+import { SMALL_THUMBNAIL_SIZE } from '@/utils/thumbnailSizes.mjs';
 
 import type { getPageFromPath } from '@/utils/getPageFromPath';
 
@@ -26,7 +28,7 @@ export function BlogListItem({ page }: BlogListItemProps) {
     <ListItem
       key={page?.pathname}
       date={page?.meta?.date}
-      cover={cover}
+      cover={cover ? getThumbnailUrl(cover, SMALL_THUMBNAIL_SIZE) : undefined}
       title={page?.meta?.title}
       meta={meta}
       href={href}

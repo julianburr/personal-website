@@ -3,7 +3,7 @@ title: Yes, Your Browser Can Do That (Probably)
 coverUrl: https://storage.googleapis.com/julianburr-me-assets/talk-covers/yes-your-browser-can-do-that-probably.png
 events:
   react-summit-asia-2027:
-    date: 2027-05-21
+    date: 2027-04-21
     name: React Summit Asia
     url: https://reactsummit.asia/
     place:

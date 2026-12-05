@@ -9,7 +9,7 @@ import sharp from 'sharp';
 import {
   LARGE_THUMBNAIL_SIZE,
   SMALL_THUMBNAIL_SIZE,
-} from '../src/features/around-the-world/thumbnailSizes.mjs';
+} from '../src/utils/thumbnailSizes.mjs';
 
 const sizes = [...new Set([SMALL_THUMBNAIL_SIZE, LARGE_THUMBNAIL_SIZE])];
 if (sizes.some((size) => !Number.isSafeInteger(size) || size <= 0)) {
@@ -54,6 +54,11 @@ for (const file of await glob('content/around-the-world/**/*.md')) {
       throw new Error(`Invalid images in ${file}`);
     for (const image of data.images) images.add(image);
   }
+}
+
+for (const file of await glob('content/my-work/{blog,talks}/**/*.md')) {
+  const { data } = matter(await readFile(file, 'utf8'));
+  if (data.coverUrl) images.add(data.coverUrl);
 }
 
 const byBucket = new Map();

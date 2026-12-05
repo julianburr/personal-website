@@ -2,8 +2,8 @@ import * as Icons from '@phosphor-icons/react';
 import Link from 'next/link';
 import { Fragment, useCallback, useMemo } from 'react';
 
-import { getThumbnailUrl } from './getThumbnailUrl';
-import { SMALL_THUMBNAIL_SIZE } from './thumbnailSizes.mjs';
+import { getThumbnailUrl } from '@/utils/getThumbnailUrl';
+import { SMALL_THUMBNAIL_SIZE } from '@/utils/thumbnailSizes.mjs';
 
 type Entry = {
   pathname?: string;
