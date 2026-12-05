@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 
 import { Storage } from '@google-cloud/storage';
 import { glob } from 'glob';
+import { JWT } from 'google-auth-library';
 import matter from 'gray-matter';
 import sharp from 'sharp';
 
@@ -14,10 +15,35 @@ const sizes = [...new Set([SMALL_THUMBNAIL_SIZE, LARGE_THUMBNAIL_SIZE])];
 if (sizes.some((size) => !Number.isSafeInteger(size) || size <= 0)) {
   throw new Error('Thumbnail sizes must be positive integers');
 }
-const credentials = process.env.GOOGLE_CLOUD_CREDENTIALS
-  ? JSON.parse(process.env.GOOGLE_CLOUD_CREDENTIALS)
-  : undefined;
-const storage = new Storage({ credentials });
+let storage;
+if (process.env.GOOGLE_CLOUD_CREDENTIALS) {
+  let credentials;
+  try {
+    credentials = JSON.parse(process.env.GOOGLE_CLOUD_CREDENTIALS);
+  } catch {
+    throw new Error(
+      'GOOGLE_CLOUD_CREDENTIALS must contain valid service account JSON',
+    );
+  }
+  if (
+    credentials?.type !== 'service_account' ||
+    !credentials.project_id ||
+    !credentials.client_email ||
+    !credentials.private_key
+  ) {
+    throw new Error(
+      'GOOGLE_CLOUD_CREDENTIALS must include the service account project_id, client_email and private_key',
+    );
+  }
+  const authClient = new JWT({
+    email: credentials.client_email,
+    key: credentials.private_key,
+    scopes: ['https://www.googleapis.com/auth/devstorage.read_write'],
+  });
+  storage = new Storage({ projectId: credentials.project_id, authClient });
+} else {
+  storage = new Storage();
+}
 const images = new Set();
 
 for (const file of await glob('content/around-the-world/**/*.md')) {
