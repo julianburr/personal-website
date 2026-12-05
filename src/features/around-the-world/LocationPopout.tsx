@@ -2,6 +2,9 @@ import * as Icons from '@phosphor-icons/react';
 import Link from 'next/link';
 import { Fragment, useCallback, useMemo } from 'react';
 
+import { getThumbnailUrl } from './getThumbnailUrl';
+import { SMALL_THUMBNAIL_SIZE } from './thumbnailSizes.mjs';
+
 type Entry = {
   pathname?: string;
   meta: {
@@ -100,7 +103,7 @@ function LocationPopout({ entries }: Props) {
         <img
           alt={`${entries?.[0]?.meta?.city} thumbnail`}
           className="w-full h-[7rem] object-fill bg-grey-medium"
-          src={thumb}
+          src={getThumbnailUrl(thumb, SMALL_THUMBNAIL_SIZE)}
         />
       )}
       <div className="p-[.2rem] flex flex-col max-h-[16rem] overflow-auto">

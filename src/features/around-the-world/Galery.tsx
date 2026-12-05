@@ -8,6 +8,12 @@ import { useEffect, useState } from 'react';
 
 import { Tooltip } from '@/components/tooltip';
 
+import { getThumbnailUrl } from './getThumbnailUrl';
+import {
+  LARGE_THUMBNAIL_SIZE,
+  SMALL_THUMBNAIL_SIZE,
+} from './thumbnailSizes.mjs';
+
 type Props = {
   city: string;
   region?: string;
@@ -48,7 +54,10 @@ export function Galery({
               onClick={() => setImageIndex(index + 1)}
               className="p-0 m-0 flex transition-all grayscale hover:grayscale-0 focus:grayscale-0"
             >
-              <img src={image} className="flex h-[10rem] w-auto" />
+              <img
+                src={getThumbnailUrl(image, SMALL_THUMBNAIL_SIZE)}
+                className="flex h-[10rem] w-auto"
+              />
             </button>
           ))}
         </div>
@@ -57,7 +66,14 @@ export function Galery({
           <a href={images?.[imageIndex - 1]} target="_blank" rel="noreferrer">
             <img
               key={imageIndex}
-              src={images?.[imageIndex - 1]}
+              src={
+                images[imageIndex - 1]
+                  ? getThumbnailUrl(
+                      images[imageIndex - 1],
+                      LARGE_THUMBNAIL_SIZE,
+                    )
+                  : undefined
+              }
               alt=""
               className="w-full h-full object-contain"
             />
@@ -66,11 +82,20 @@ export function Galery({
       )}
 
       <div className="absolute top-0 left-0 right-0 font-heading flex flex-row">
-        <Tooltip content="Back to map" placement="right">
+        <Tooltip
+          content={imageIndex ? 'Back to overview' : 'Back to map'}
+          placement="right"
+        >
           <Link
-            href="/around-the-world"
+            href={imageIndex ? pathname : '/around-the-world'}
+            onClick={(e) => {
+              if (imageIndex) {
+                e.preventDefault();
+                setImageIndex(0);
+              }
+            }}
             className="text-inherit h-[3.2rem] w-[3.2rem] sm:h-[4.2rem] sm:w-[4.2rem] flex shrink-0 justify-center items-center shadow-lg bg-white hover:bg-grey-light focus:bg-grey-light"
-            aria-label="Go back to map"
+            aria-label={imageIndex ? 'Go back to overview' : 'Go back to map'}
           >
             <Icons.XIcon className="text-[1.4em]" />
           </Link>
@@ -131,13 +156,13 @@ export function Galery({
             <Link
               href={`?image=${imageIndex + 1}`}
               className="px-1 no-underline text-inherit hover:text-black aria-disabled:opacity-20 aria-disabled:pointer-events-none"
-              tabIndex={imageIndex + 1 >= images.length ? -1 : 0}
-              aria-disabled={imageIndex + 1 >= images.length}
+              tabIndex={imageIndex >= images.length ? -1 : 0}
+              aria-disabled={imageIndex >= images.length}
               aria-label="Go to next image"
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                setImageIndex((state) => state + 1);
+                setImageIndex((state) => Math.min(state + 1, images.length));
               }}
             >
               <Icons.ArrowRightIcon />

@@ -160,6 +160,23 @@ export function WorldMap({ destinations, talks }: WorldMapProps) {
       });
       mapRef.current = map;
 
+      map.on('styledata', () => {
+        // The published style references a hillshade layer that its composite
+        // source no longer provides. Remove it before source metadata loads.
+        const hillshade = map
+          .getStyle()
+          ?.layers?.find((layer) => layer.id === 'hillshade');
+        if (
+          hillshade &&
+          'source' in hillshade &&
+          hillshade.source === 'composite' &&
+          'source-layer' in hillshade &&
+          hillshade['source-layer'] === 'hillshade'
+        ) {
+          map.removeLayer(hillshade.id);
+        }
+      });
+
       map.on('load', () => {
         Object.keys(destinationCategories).forEach((category) => {
           addCategoryLayers(

@@ -1,0 +1,39 @@
+---
+country: Spain
+region: Cataluna
+city: Barcelona
+type: location
+date: 2026-06-14
+latlng: 41.3922472,1.8283717
+thumb: https://storage.googleapis.com/julianburr-me-assets/around-the-world/spain/barcelona/PXL_20260615_093920351.jpg
+images:
+  - https://storage.googleapis.com/julianburr-me-assets/around-the-world/spain/barcelona/PXL_20260614_104207850.MP.jpg
+  - https://storage.googleapis.com/julianburr-me-assets/around-the-world/spain/barcelona/PXL_20260614_104333998.MP.jpg
+  - https://storage.googleapis.com/julianburr-me-assets/around-the-world/spain/barcelona/PXL_20260614_110655723.jpg
+  - https://storage.googleapis.com/julianburr-me-assets/around-the-world/spain/barcelona/PXL_20260614_110732276.jpg
+  - https://storage.googleapis.com/julianburr-me-assets/around-the-world/spain/barcelona/PXL_20260615_093916242.jpg
+  - https://storage.googleapis.com/julianburr-me-assets/around-the-world/spain/barcelona/PXL_20260615_093920351.jpg
+  - https://storage.googleapis.com/julianburr-me-assets/around-the-world/spain/barcelona/PXL_20260615_161145055.jpg
+  - https://storage.googleapis.com/julianburr-me-assets/around-the-world/spain/barcelona/PXL_20260615_162030564.jpg
+  - https://storage.googleapis.com/julianburr-me-assets/around-the-world/spain/barcelona/PXL_20260615_162306531.MP.jpg
+  - https://storage.googleapis.com/julianburr-me-assets/around-the-world/spain/barcelona/PXL_20260618_105037737.jpg
+  - https://storage.googleapis.com/julianburr-me-assets/around-the-world/spain/barcelona/PXL_20260618_105152834.jpg
+  - https://storage.googleapis.com/julianburr-me-assets/around-the-world/spain/barcelona/PXL_20260618_110005648.jpg
+  - https://storage.googleapis.com/julianburr-me-assets/around-the-world/spain/barcelona/PXL_20260618_110039386.jpg
+  - https://storage.googleapis.com/julianburr-me-assets/around-the-world/spain/barcelona/PXL_20260618_110046041.jpg
+  - https://storage.googleapis.com/julianburr-me-assets/around-the-world/spain/barcelona/PXL_20260619_090446785.jpg
+  - https://storage.googleapis.com/julianburr-me-assets/around-the-world/spain/barcelona/PXL_20260619_092240499.jpg
+  - https://storage.googleapis.com/julianburr-me-assets/around-the-world/spain/barcelona/PXL_20260619_092322115.jpg
+  - https://storage.googleapis.com/julianburr-me-assets/around-the-world/spain/barcelona/PXL_20260619_092350000.jpg
+  - https://storage.googleapis.com/julianburr-me-assets/around-the-world/spain/barcelona/PXL_20260619_092839345.jpg
+  - https://storage.googleapis.com/julianburr-me-assets/around-the-world/spain/barcelona/PXL_20260619_093056732.jpg
+  - https://storage.googleapis.com/julianburr-me-assets/around-the-world/spain/barcelona/PXL_20260619_093841176.MP.jpg
+  - https://storage.googleapis.com/julianburr-me-assets/around-the-world/spain/barcelona/PXL_20260619_094436016.jpg
+  - https://storage.googleapis.com/julianburr-me-assets/around-the-world/spain/barcelona/PXL_20260619_094700714.jpg
+  - https://storage.googleapis.com/julianburr-me-assets/around-the-world/spain/barcelona/PXL_20260619_094820010.jpg
+  - https://storage.googleapis.com/julianburr-me-assets/around-the-world/spain/barcelona/PXL_20260619_121525600.jpg
+  - https://storage.googleapis.com/julianburr-me-assets/around-the-world/spain/barcelona/PXL_20260619_121535346.jpg
+  - https://storage.googleapis.com/julianburr-me-assets/around-the-world/spain/barcelona/PXL_20260619_121738446.jpg
+  - https://storage.googleapis.com/julianburr-me-assets/around-the-world/spain/barcelona/PXL_20260619_121745563.jpg
+  - https://storage.googleapis.com/julianburr-me-assets/around-the-world/spain/barcelona/PXL_20260619_130704426.jpg
+---
